@@ -105,13 +105,13 @@ document.addEventListener('change',function(e){var t=e.target;if(!t.matches)retu
 document.addEventListener('input',function(e){var t=e.target;if(t.matches&&t.matches('form[data-f20] input[aria-invalid="true"]'))val(t.form,true)});
 document.addEventListener('submit',function(e){var f=e.target;if(!f.matches||!f.matches('form[data-f20]'))return;e.preventDefault();var st=f.querySelector('[data-fst]');st.innerHTML='';
  if(!val(f))return;var n=0;[].slice.call(f.querySelectorAll('[data-up]')).forEach(function(i){n+=(i.files||[]).length});
- st.innerHTML='<b>Thanks, your request is in.</b><span></span><small>Mockup preview: nothing is sent from this page.</small>';
- st.querySelector('span').textContent='An arborist will review '+(n?n+(n===1?' file':' files')+' and ':'')+'your details, then call you at '+f.querySelector('[name="phone"]').value.trim()+'.';st.setAttribute('tabindex','-1');st.focus()},true);
+ st.innerHTML='<b>Preview only. Your request was not sent.</b><span></span>';
+ st.querySelector('span').textContent='This is a sample form, so nobody received your '+(n?'files or ':'')+'details. For help with a tree now, call (504) 732-0779.';st.setAttribute('tabindex','-1');st.focus()},true);
 })();
 
 (function(){var dlg=document.querySelector('[data-fmd]');if(!dlg||!dlg.showModal)return;var last=null;
-function svcOf(a){var c=a.closest('.x-tk,.x-tkw,.s-slat,.s-card-svc,article');if(!c)return '';var h=c.querySelector('h3');return h?h.textContent.trim():''}
-function open(a){last=a;var s=svcOf(a),sel=dlg.querySelector('select');
+function svcOf(a){var c=a&&a.closest&&a.closest('.x-tk,.x-tkw,.s-slat,.s-card-svc,article');if(!c)return '';var h=c.querySelector('h3');return h?h.textContent.trim():''}
+function open(a){if(dlg.open)return;last=a;var s=svcOf(a),sel=dlg.querySelector('select');
  if(sel&&s){for(var i=0;i<sel.options.length;i++){if(sel.options[i].text.trim()===s){sel.selectedIndex=i;break}}}
  document.documentElement.classList.add('n-fm-lock');dlg.showModal();var f=dlg.querySelector('input[name="name"]');if(f)f.focus({preventScroll:true})}
 function close(){if(dlg.open)dlg.close()}
